@@ -53,3 +53,11 @@ metro-information-board/
 ├── index.html
 ├── package.json
 └── server.js
+## Clone Repository
+
+```bash
+git clone https://github.com/bebrraa/metro-information-board.git
+cd metro-information-board
+npm install
+cp .env.example .env
+npm start
