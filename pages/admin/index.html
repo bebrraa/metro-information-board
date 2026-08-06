@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rīga Metro — Admin Panel</title>
+
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+
+<body class="admin-page">
+
+<header class="main-header admin-header">
+    <a class="logo" href="../../index.html">
+        <span class="logo-circle">M</span>
+
+        <span class="logo-text">
+            <strong>RĪGA METRO</strong>
+            <small>ADMINISTRATION SYSTEM</small>
+        </span>
+    </a>
+
+    <span class="admin-area-label">
+        ADMINISTRATOR AREA
+    </span>
+
+    <div class="header-account">
+        <span id="admin-name" class="user-name">
+            Administrator
+        </span>
+
+        <a class="logout-button" href="../../index.html">
+            Live board
+        </a>
+
+        <button id="admin-logout" class="login-button">
+            Sign out
+        </button>
+    </div>
+</header>
+
+
+<main class="page-container subpage">
+
+    <section class="admin-welcome">
+        <div>
+            <span class="section-label">
+                MANAGEMENT PANEL
+            </span>
+
+            <h1>Metro Information Management</h1>
+
+            <p>
+                Manage departures, working-day and weekend
+                timetables, directions and line statuses.
+            </p>
+        </div>
+
+        <span class="database-badge">
+            ● SQLite database connected
+        </span>
+    </section>
+
+
+    <nav class="admin-tabs">
+        <button
+            id="timetable-tab"
+            class="selected"
+            type="button"
+        >
+            Timetable management
+        </button>
+
+        <button
+            id="status-tab"
+            type="button"
+        >
+            Line status management
+        </button>
+    </nav>
+
+
+    <!-- Timetable management -->
+
+    <section id="timetable-panel">
+
+        <div class="admin-filters">
+
+            <label>
+                Metro line
+
+                <select id="admin-route">
+                    <option value="1">Line 1</option>
+                    <option value="3">Line 3</option>
+                    <option value="7">Line 7</option>
+                    <option value="15" selected>Line 15</option>
+                    <option value="18">Line 18</option>
+                    <option value="22">Line 22</option>
+                </select>
+            </label>
+
+
+            <label>
+                Day type
+
+                <select id="admin-day">
+                    <option value="weekday">
+                        Working days
+                    </option>
+
+                    <option value="weekend">
+                        Weekends
+                    </option>
+                </select>
+            </label>
+
+
+            <label>
+                Direction
+
+                <select id="admin-direction">
+                    <option value="forward">
+                        Forward
+                    </option>
+
+                    <option value="reverse">
+                        Reverse
+                    </option>
+                </select>
+            </label>
+
+
+            <button id="load-timetable" type="button">
+                Load timetable
+            </button>
+
+        </div>
+
+
+        <section class="admin-card add-departure-card">
+            <div>
+                <span class="section-label">
+                    ADD NEW DEPARTURE
+                </span>
+
+                <h2>Create departure time</h2>
+            </div>
+
+            <form id="add-departure-form">
+                <label>
+                    Departure time
+
+                    <input
+                        id="new-departure-time"
+                        type="time"
+                        required
+                    >
+                </label>
+
+                <button type="submit">
+                    + Add departure
+                </button>
+            </form>
+        </section>
+
+
+        <section class="admin-card">
+            <div class="admin-card-heading">
+                <div>
+                    <span class="section-label">
+                        DATABASE RECORDS
+                    </span>
+
+                    <h2 id="admin-timetable-title">
+                        Line 15 timetable
+                    </h2>
+                </div>
+
+                <span id="departure-count">
+                    0 departures
+                </span>
+            </div>
+
+
+            <div class="admin-table-wrapper">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Line</th>
+                            <th>Day</th>
+                            <th>Direction</th>
+                            <th>Departure</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="admin-timetable-body">
+                        <!-- Database records -->
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </section>
+
+
+    <!-- Line status management -->
+
+    <section id="status-panel" class="hidden">
+
+        <section class="admin-card">
+            <div class="admin-card-heading">
+                <div>
+                    <span class="section-label">
+                        SERVICE MONITORING
+                    </span>
+
+                    <h2>Line statuses</h2>
+                </div>
+            </div>
+
+            <div id="admin-status-list">
+                <!-- Status editors -->
+            </div>
+        </section>
+
+    </section>
+
+
+    <div id="admin-message" class="admin-message hidden"></div>
+
+</main>
+
+
+<footer class="main-footer">
+    <span>© 2026 Rīga Metro academic project</span>
+
+    <span>Authorised administrator access only</span>
+</footer>
+
+
+<script src="../../js/admin.js"></script>
+
+</body>
+</html>

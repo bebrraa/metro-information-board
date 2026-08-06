@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rīga Metro — Network</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+<header class="main-header">
+    <a class="logo" href="../index.html">
+        <span class="logo-circle">M</span>
+
+        <span class="logo-text">
+            <strong>RĪGA METRO</strong>
+            <small>INFORMATION SYSTEM</small>
+        </span>
+    </a>
+
+    <nav class="navigation">
+        <a href="../index.html">Live Board</a>
+        <a href="timetable.html">Timetable</a>
+        <a class="active" href="network.html">Network</a>
+        <a href="service.html">Service</a>
+    </nav>
+
+    <div class="header-account">
+        <span id="current-time" class="current-time">--:--</span>
+
+        <a class="login-button" href="../index.html">
+            Live board
+        </a>
+    </div>
+</header>
+
+
+<main class="page-container subpage">
+
+    <section class="page-title">
+        <span class="section-label">NETWORK OVERVIEW</span>
+
+        <h1>Rīga Metro lines</h1>
+
+        <p>
+            Metro-style transport connections across Riga
+        </p>
+    </section>
+
+
+    <section class="network-summary">
+
+        <article>
+            <strong id="line-count">6</strong>
+            <span>Metro lines</span>
+        </article>
+
+        <article>
+            <strong id="station-count">0</strong>
+            <span>Stations</span>
+        </article>
+
+        <article>
+            <strong>04:45</strong>
+            <span>First departure</span>
+        </article>
+
+        <article>
+            <strong>23:30</strong>
+            <span>Last departure</span>
+        </article>
+
+    </section>
+
+
+    <div class="network-section-heading">
+        <div>
+            <span class="section-label">SELECT A LINE</span>
+            <h2>Network routes</h2>
+        </div>
+
+        <label class="network-search">
+            <span>⌕</span>
+
+            <input
+                id="network-search-input"
+                type="text"
+                placeholder="Search line or station"
+            >
+        </label>
+    </div>
+
+
+    <section
+        id="network-lines"
+        class="network-lines"
+    >
+        <!-- Metro lines will be created with JavaScript -->
+    </section>
+
+
+    <section id="selected-route" class="selected-route hidden">
+
+        <div class="selected-route-heading">
+            <div>
+                <span class="section-label">
+                    SELECTED ROUTE
+                </span>
+
+                <h2 id="selected-route-title">
+                    Metro Line
+                </h2>
+            </div>
+
+            <button id="close-route" type="button">
+                Close ×
+            </button>
+        </div>
+
+        <div
+            id="selected-route-stations"
+            class="horizontal-stations"
+        ></div>
+
+        <a
+            id="open-timetable"
+            class="open-timetable"
+            href="timetable.html"
+        >
+            Open full timetable →
+        </a>
+
+    </section>
+
+
+    <p class="academic-note">
+        Academic prototype: the network uses Riga public transport
+        stops represented as Metro stations.
+    </p>
+
+</main>
+
+
+<footer class="main-footer">
+    <span>© 2026 Rīga Metro academic project</span>
+
+    <span>Network information management</span>
+</footer>
+
+
+<script src="../js/network.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rīga Metro — Timetable</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+<header class="main-header">
+    <a class="logo" href="../index.html">
+        <span class="logo-circle">M</span>
+
+        <span class="logo-text">
+            <strong>RĪGA METRO</strong>
+            <small>INFORMATION SYSTEM</small>
+        </span>
+    </a>
+
+    <nav class="navigation">
+        <a href="../index.html">Live Board</a>
+        <a class="active" href="timetable.html">Timetable</a>
+        <a href="network.html">Network</a>
+        <a href="service.html">Service</a>
+    </nav>
+
+    <div class="header-account">
+        <span id="current-time" class="current-time">--:--</span>
+
+        <a class="login-button" href="../index.html">
+            Live board
+        </a>
+    </div>
+</header>
+
+
+<main class="page-container subpage">
+
+    <section class="page-title">
+        <span class="section-label">FULL TIMETABLE</span>
+
+        <h1>Metro Line 15</h1>
+
+        <p>
+            Latvijas Universitāte — Ķengarags
+        </p>
+    </section>
+
+
+    <section class="schedule-controls">
+
+        <div class="day-buttons">
+            <button
+                id="weekday-button"
+                class="selected"
+                type="button"
+            >
+                Working days
+            </button>
+
+            <button
+                id="weekend-button"
+                type="button"
+            >
+                Weekends
+            </button>
+        </div>
+
+        <label class="direction-control">
+            Metro line
+
+            <select id="route-select">
+                <option value="15">Line 15</option>
+
+                <option value="1">Line 1</option>
+
+                <option value="3">Line 3</option>
+
+                <option value="7">Line 7</option>
+
+                <option value="18">Line 18</option>
+
+                <option value="22">Line 22</option>
+            </select>
+        </label>
+
+        <label class="direction-control">
+            Direction
+
+            <select id="direction-select">
+                <option value="kengarags">
+                    To Ķengarags
+                </option>
+
+                <option value="university">
+                    To Latvijas Universitāte
+                </option>
+            </select>
+        </label>
+
+    </section>
+
+
+    <section class="schedule-layout">
+
+        <aside class="metro-stations">
+            <h2 id="station-list-title">
+                Stations to Ķengarags
+            </h2>
+
+            <div id="station-list"></div>
+        </aside>
+
+
+        <section class="departure-card">
+
+            <div class="departure-card-heading">
+                <div>
+                    <h2 id="departure-title">
+                        Departures from Latvijas Universitāte
+                    </h2>
+
+                    <p id="selected-day-text">
+                        Monday–Friday
+                    </p>
+                </div>
+
+                <span class="line-badge">15</span>
+            </div>
+
+
+            <div id="departure-times" class="departure-times">
+                <!-- Times will be generated with JavaScript -->
+            </div>
+
+
+            <div class="schedule-legend">
+                <span>
+                    <span class="orange-indicator"></span>
+                    First departures
+                </span>
+
+                <span>
+                    Approximate interval: 14–20 minutes
+                </span>
+            </div>
+
+        </section>
+
+    </section>
+
+
+    <p class="academic-note">
+        Academic prototype: this schedule contains demonstration data.
+    </p>
+
+</main>
+
+
+<footer class="main-footer">
+    <span>© 2026 Rīga Metro academic project</span>
+
+    <span>Line 15 timetable management</span>
+</footer>
+
+
+<script src="../js/timetable.js"></script>
+
+</body>
+</html>

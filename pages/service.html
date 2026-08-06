@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rīga Metro — Service Status</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+<header class="main-header">
+    <a class="logo" href="../index.html">
+        <span class="logo-circle">M</span>
+
+        <span class="logo-text">
+            <strong>RĪGA METRO</strong>
+            <small>INFORMATION SYSTEM</small>
+        </span>
+    </a>
+
+    <nav class="navigation">
+        <a href="../index.html">Live Board</a>
+        <a href="timetable.html">Timetable</a>
+        <a href="network.html">Network</a>
+        <a class="active" href="service.html">Service</a>
+    </nav>
+
+    <div class="header-account">
+        <span id="current-time" class="current-time">--:--</span>
+
+        <a class="login-button" href="../index.html">
+            Live board
+        </a>
+    </div>
+</header>
+
+
+<main class="page-container subpage">
+
+    <section class="page-title">
+        <span class="section-label">SERVICE STATUS</span>
+
+        <h1>Network status</h1>
+
+        <p>
+            Current Metro line status and service notifications
+        </p>
+    </section>
+
+
+    <section class="overall-status">
+
+        <span class="overall-status-icon">✓</span>
+
+        <div>
+            <span class="section-label">
+                CURRENT NETWORK CONDITION
+            </span>
+
+            <h2>Metro system is operating normally</h2>
+
+            <p>
+                No major disruptions have been reported.
+                Some lines may experience minor delays.
+            </p>
+        </div>
+
+        <span class="operational-badge">
+            OPERATIONAL
+        </span>
+
+    </section>
+
+
+    <div class="service-heading">
+        <div>
+            <span class="section-label">LIVE LINE STATUS</span>
+
+            <h2>Metro lines</h2>
+        </div>
+
+        <button id="refresh-status" type="button">
+            ↻ Refresh status
+        </button>
+    </div>
+
+
+    <section
+        id="line-status-list"
+        class="line-status-list"
+    >
+        <!-- Line statuses will be generated with JavaScript -->
+    </section>
+
+
+    <div class="service-heading notice-heading">
+        <div>
+            <span class="section-label">
+                PASSENGER INFORMATION
+            </span>
+
+            <h2>Service notices</h2>
+        </div>
+
+        <span id="last-update">
+            Last updated: --:--
+        </span>
+    </div>
+
+
+    <section
+        id="service-notices"
+        class="service-notices"
+    >
+        <!-- Notices will be generated with JavaScript -->
+    </section>
+
+
+    <section class="emergency-information">
+
+        <div>
+            <span class="emergency-icon">i</span>
+
+            <div>
+                <h2>Passenger assistance</h2>
+
+                <p>
+                    In an emergency, follow station staff
+                    instructions and use the nearest marked exit.
+                </p>
+            </div>
+        </div>
+
+        <a href="../index.html">
+            Return to Live Board →
+        </a>
+
+    </section>
+
+</main>
+
+
+<footer class="main-footer">
+    <span>© 2026 Rīga Metro academic project</span>
+
+    <span>Service monitoring and passenger information</span>
+</footer>
+
+
+<script src="../js/service.js"></script>
+
+</body>
+</html>

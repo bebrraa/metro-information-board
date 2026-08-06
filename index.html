@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rīga Metro — Live Information Board</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header class="main-header">
+    <a class="logo" href="index.html">
+        <span class="logo-circle">M</span>
+
+        <span class="logo-text">
+            <strong>RĪGA METRO</strong>
+            <small>INFORMATION SYSTEM</small>
+        </span>
+    </a>
+
+    <nav class="navigation">
+        <a class="active" href="index.html">Live Board</a>
+        <a href="pages/timetable.html">Timetable</a>
+        <a href="pages/network.html">Network</a>
+        <a href="pages/service.html">Service</a>
+    </nav>
+
+    <div class="header-account">
+        <span id="current-time" class="current-time">--:--</span>
+
+        <span id="user-name" class="user-name hidden"></span>
+
+        <button id="login-button" class="login-button">
+            Log in
+        </button>
+
+        <button id="logout-button" class="logout-button hidden">
+            Sign out
+        </button>
+    </div>
+</header>
+
+
+<section class="hero">
+    <div class="hero-status">
+        <span class="live-dot"></span>
+        RĪGA NETWORK · LIVE
+    </div>
+
+    <div class="hero-content">
+        <div>
+            <h1>LIVE INFORMATION BOARD</h1>
+
+            <p>
+                Real-time demonstration for Riga public transport
+            </p>
+        </div>
+
+        <div class="search-box">
+            <span class="search-icon">⌕</span>
+
+            <input
+                id="search-input"
+                type="text"
+                placeholder="Search stop, route or destination"
+                aria-label="Search transport"
+            >
+
+            <button id="clear-search" class="clear-search" type="button">
+                ×
+            </button>
+        </div>
+    </div>
+</section>
+
+
+<main class="page-container">
+
+    <section id="guest-message" class="guest-message">
+        <div>
+            <strong>Want to see the exact departure time?</strong>
+
+            <p>
+                Log in or register to reveal exact arrival times.
+            </p>
+        </div>
+
+        <button id="register-message-button" type="button">
+            Create free account →
+        </button>
+    </section>
+
+
+    <section class="departures-section">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-label">NEXT DEPARTURES</span>
+                <h2>Arriving soon</h2>
+            </div>
+
+            <span class="updated-status">
+                <span class="updated-dot"></span>
+                Updated just now
+            </span>
+        </div>
+
+
+        <div class="information-board">
+
+            <div id="board-header" class="board-row board-header">
+                <span>Line</span>
+                <span>Destination / stop</span>
+                <span>Platform</span>
+                <span class="exact-time-column hidden">Time</span>
+                <span>Arrival</span>
+                <span>Status</span>
+            </div>
+
+            <!-- Transport rows will be created by JavaScript -->
+            <div id="arrivals-list"></div>
+
+        </div>
+
+        <p class="academic-note">
+            Academic prototype: displayed times are demonstration data
+            and not official live departures.
+        </p>
+
+    </section>
+
+</main>
+
+
+<footer class="main-footer">
+    <span>© 2026 Rīga Metro academic project</span>
+
+    <span>
+        Metro-style information system for Riga public transport
+    </span>
+</footer>
+
+
+<!-- Login and registration window -->
+<div id="auth-modal" class="modal-background hidden">
+
+    <section class="auth-modal">
+
+        <button id="close-modal" class="close-modal" type="button">
+            ×
+        </button>
+
+        <span class="modal-logo">M</span>
+
+        <h2 id="modal-title">Welcome back</h2>
+
+        <p id="modal-description">
+            Log in to see exact departure times.
+        </p>
+
+
+        <form id="auth-form">
+
+            <label id="name-label" class="hidden">
+                Full name
+
+                <input
+                    id="auth-name"
+                    type="text"
+                    placeholder="Viktorija"
+                >
+            </label>
+
+
+            <label>
+                Email
+
+                <input
+                    id="auth-email"
+                    type="email"
+                    placeholder="name@example.com"
+                    required
+                >
+            </label>
+
+
+            <label>
+                Password
+
+                <input
+                    id="auth-password"
+                    type="password"
+                    placeholder="Minimum 4 characters"
+                    minlength="4"
+                    required
+                >
+            </label>
+
+
+            <button id="auth-submit" class="auth-submit" type="submit">
+                Log in
+            </button>
+
+        </form>
+
+
+        <button id="change-auth-mode" class="change-auth-mode" type="button">
+            No account? Register
+        </button>
+
+        <small>
+            This is an academic prototype. User information is stored
+            only inside this browser.
+        </small>
+
+    </section>
+
+</div>
+
+
+<script src="js/data.js"></script>
+<script src="js/app-database.js"></script>
+
+</body>
+</html>
